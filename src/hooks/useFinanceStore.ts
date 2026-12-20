@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 import {
   createInitialSeed,
   HISTORICAL_CUTOFF_DATE,
   STORAGE_KEY,
 } from '../data/seed';
+import { db } from '../lib/firebase';
 import type {
   AlertSettings,
   AppData,
@@ -23,6 +25,14 @@ import {
 } from '../utils/finance';
 
 const MIGRATION_FLAG_KEY = 'cuentas_claras_migrated_prev_2026_12_19';
+const CLOUD_DOC_ID = 'estado_principal';
+
+export type SyncStatus = 'idle' | 'loading' | 'synced' | 'saving' | 'error';
+
+function sanitizeForFirestore<T>(value: T): T {
+  // Firestore rejects undefined field values inside objects/arrays
+  return JSON.parse(JSON.stringify(value)) as T;
+}
 
 function convertPaidBeforeCutoff(
   source: AppData,
@@ -64,7 +74,7 @@ function convertPaidBeforeCutoff(
   };
 }
 
-function loadInitialData(): AppData {
+function loadLocalFallback(): AppData {
   let loaded: AppData = createInitialSeed();
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -92,9 +102,13 @@ function loadInitialData(): AppData {
   return loaded;
 }
 
-export function useFinanceStore() {
-  const [data, setData] = useState<AppData>(loadInitialData);
+export function useFinanceStore(uid: string | null) {
+  const [data, setData] = useState<AppData>(loadLocalFallback);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>(uid ? 'loading' : 'idle');
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const seededUidRef = useRef<string | null>(null);
 
+  // Persist local cache whenever data changes
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -103,12 +117,96 @@ export function useFinanceStore() {
     }
   }, [data]);
 
-  const update = useCallback((updater: (prev: AppData) => AppData) => {
-    setData((prev) => ({
-      ...updater(prev),
-      updatedAt: new Date().toISOString(),
-    }));
-  }, []);
+  const persistToCloud = useCallback(
+    async (targetUid: string, nextData: AppData) => {
+      const docRef = doc(db, 'usuarios', targetUid, 'movimientos', CLOUD_DOC_ID);
+      setSyncStatus('saving');
+      setSyncError(null);
+      try {
+        await setDoc(docRef, sanitizeForFirestore(nextData));
+        setSyncStatus('synced');
+      } catch (err) {
+        const code = (err as { code?: string })?.code;
+        setSyncStatus('error');
+        if (code === 'permission-denied') {
+          setSyncError(
+            'Sin permisos en Firestore para guardar en usuarios/{uid}/movimientos. Revisa tus reglas de seguridad en Firebase Console.'
+          );
+        } else {
+          setSyncError('No se pudo sincronizar con la nube. Los cambios siguen guardados localmente.');
+        }
+      }
+    },
+    []
+  );
+
+  // Real-time Firestore listener on usuarios/{uid}/movimientos/estado_principal
+  useEffect(() => {
+    if (!uid) {
+      setSyncStatus('idle');
+      setSyncError(null);
+      seededUidRef.current = null;
+      return;
+    }
+
+    setSyncStatus('loading');
+    setSyncError(null);
+    const docRef = doc(db, 'usuarios', uid, 'movimientos', CLOUD_DOC_ID);
+
+    const unsubscribe = onSnapshot(
+      docRef,
+      (snapshot) => {
+        if (snapshot.exists()) {
+          const remote = snapshot.data() as unknown;
+          if (isValidAppData(remote)) {
+            setData(remote);
+          }
+          setSyncStatus('synced');
+          setSyncError(null);
+        } else if (seededUidRef.current !== uid) {
+          // First time this user connects: initialize Firestore with existing local data or seed
+          seededUidRef.current = uid;
+          const initial = {
+            ...loadLocalFallback(),
+            updatedAt: new Date().toISOString(),
+          };
+          setData(initial);
+          void persistToCloud(uid, initial);
+        }
+      },
+      (err) => {
+        const code = (err as { code?: string })?.code;
+        setSyncStatus('error');
+        if (code === 'permission-denied') {
+          setSyncError(
+            'Permiso denegado al leer usuarios/{uid}/movimientos en Cloud Firestore. Asegúrate de permitir lectura/escritura al usuario autenticado en tus reglas de Firestore.'
+          );
+        } else {
+          setSyncError(
+            'Error de conexión con Cloud Firestore. Trabajando temporalmente con la copia local.'
+          );
+        }
+      }
+    );
+
+    return () => unsubscribe();
+  }, [uid, persistToCloud]);
+
+  const update = useCallback(
+    (updater: (prev: AppData) => AppData) => {
+      setData((prev) => {
+        const next: AppData = {
+          ...updater(prev),
+          updatedAt: new Date().toISOString(),
+        };
+        if (uid) {
+          void persistToCloud(uid, next);
+        }
+        return next;
+      });
+    },
+    [uid, persistToCloud]
+  );
 
   // Income actions
   const addIncome = useCallback(
@@ -397,11 +495,14 @@ export function useFinanceStore() {
       setData((prev) => {
         const result = convertPaidBeforeCutoff(prev, cutoffISO);
         changed = result.changedCount;
+        if (changed > 0 && uid) {
+          void persistToCloud(uid, result.next);
+        }
         return result.next;
       });
       return changed;
     },
-    []
+    [uid, persistToCloud]
   );
 
   const updateAlertSettings = useCallback(
@@ -418,23 +519,30 @@ export function useFinanceStore() {
   );
 
   // Backup / Restore
-  const importBackup = useCallback((nextData: AppData) => {
-    setData({
-      ...nextData,
-      version: nextData.version || 1,
-      updatedAt: new Date().toISOString(),
-    });
-  }, []);
+  const importBackup = useCallback(
+    (nextData: AppData) => {
+      const normalized: AppData = {
+        ...nextData,
+        version: nextData.version || 1,
+        updatedAt: new Date().toISOString(),
+      };
+      setData(normalized);
+      if (uid) {
+        void persistToCloud(uid, normalized);
+      }
+    },
+    [uid, persistToCloud]
+  );
 
   const resetToInitial = useCallback(() => {
-    setData(createInitialSeed());
-  }, []);
+    const fresh = createInitialSeed();
+    setData(fresh);
+    if (uid) {
+      void persistToCloud(uid, fresh);
+    }
+  }, [uid, persistToCloud]);
 
-  // Computed KPI totals:
-  // - Total Pagado (Mes Actual): ONLY 'paid'
-  // - Saldo Disponible: Total Ingresos - Total Pagado (Mes Actual)
-  // - Deuda Pendiente Total: ONLY 'pending'
-  // - Histórico Ya Cancelado: ONLY 'canceled_prev' (excluded from pending and from balance deduction)
+  // Computed KPI totals
   const summary = useMemo(() => {
     const totalIncomes = roundCurrency(
       data.incomes.reduce((acc, item) => acc + item.amount, 0)
@@ -521,6 +629,8 @@ export function useFinanceStore() {
   return {
     data,
     summary,
+    syncStatus,
+    syncError,
     addIncome,
     editIncome,
     deleteIncome,

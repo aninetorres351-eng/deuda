@@ -39,19 +39,19 @@ export function KpiSummary({
   return (
     <section aria-label="Resumen financiero" className="space-y-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 items-stretch">
-        {/* 1. Total Ingresos — Borde superior Azul Rey */}
-        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-blue-700 bg-gradient-to-br from-white to-slate-50 p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+        {/* 1. Total Ingresos — Verde Esmeralda Vibrante (#10B981) */}
+        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-[#10B981] bg-gradient-to-br from-white to-slate-50 p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-semibold tracking-wide text-slate-600">
                 Total Ingresos
               </p>
-              <p className="mt-2 font-mono text-3xl font-extrabold tracking-tight text-[#1E3A8A] tabular-nums">
+              <p className="mt-2 font-mono text-3xl font-extrabold tracking-tight text-[#059669] tabular-nums">
                 {formatPEN(totalIncomes)}
               </p>
             </div>
             <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[#10B981]"
               aria-hidden="true"
             >
               <TrendingUp className="h-5 w-5" />
@@ -65,7 +65,7 @@ export function KpiSummary({
             <button
               type="button"
               onClick={onOpenIncomeManager}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 hover:underline hover:underline-offset-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 rounded"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#059669] hover:text-emerald-900 hover:underline hover:underline-offset-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded"
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Ver lista</span>
@@ -73,19 +73,19 @@ export function KpiSummary({
           </div>
         </article>
 
-        {/* 2. Total Pagado (Mes Actual) — Borde superior Verde Esmeralda + mini barra */}
-        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-emerald-600 bg-gradient-to-br from-white to-slate-50 p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+        {/* 2. Total Pagado (Mes Actual) — Azul Zafiro (#2563EB) */}
+        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-[#2563EB] bg-gradient-to-br from-white to-slate-50 p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-semibold tracking-wide text-slate-600">
                 Total Pagado (Mes Actual)
               </p>
-              <p className="mt-2 font-mono text-3xl font-extrabold tracking-tight text-[#059669] tabular-nums">
+              <p className="mt-2 font-mono text-3xl font-extrabold tracking-tight text-[#2563EB] tabular-nums">
                 {formatPEN(totalPaid)}
               </p>
             </div>
             <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[#2563EB]"
               aria-hidden="true"
             >
               <CheckCircle2 className="h-5 w-5" />
@@ -97,12 +97,12 @@ export function KpiSummary({
               <span>
                 {paidCount} {paidCount === 1 ? 'pago del mes' : 'pagos del mes'}
               </span>
-              <span className="font-mono font-semibold text-emerald-700 tabular-nums">
+              <span className="font-mono font-semibold text-[#2563EB] tabular-nums">
                 {paidPct.toFixed(1)}%
               </span>
             </div>
             <div
-              className="h-1.5 w-full overflow-hidden rounded-full bg-emerald-100"
+              className="h-1.5 w-full overflow-hidden rounded-full bg-blue-100"
               role="progressbar"
               aria-valuenow={Math.round(paidPct)}
               aria-valuemin={0}
@@ -110,39 +110,39 @@ export function KpiSummary({
               aria-label="Porcentaje del ingreso pagado en el mes actual"
             >
               <div
-                className="h-full rounded-full bg-emerald-600 transition-all duration-300"
+                className="h-full rounded-full bg-[#2563EB] transition-all duration-300"
                 style={{ width: `${paidPct}%` }}
               />
             </div>
           </div>
         </article>
 
-        {/* 3. Saldo Disponible — Tarjeta Hero Destacada (Degradado Oscuro Ejecutivo) */}
+        {/* 3. Saldo Disponible — Negro Obsidiana (#0F172A) con cifras en Verde Neón suave (#34D399) */}
         <article
-          className={`flex flex-col justify-between rounded-xl border p-5 text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
+          className={`flex flex-col justify-between rounded-xl border bg-[#0F172A] p-5 text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
             isNegativeAvailable
-              ? 'border-rose-400/40 bg-gradient-to-br from-slate-900 via-rose-950 to-slate-900 shadow-rose-950/25'
-              : 'border-emerald-500/40 bg-gradient-to-br from-slate-900 via-emerald-950 to-emerald-900 shadow-emerald-950/20'
+              ? 'border-[#E11D48]/60 shadow-rose-950/25'
+              : 'border-[#34D399]/35 shadow-slate-950/30'
           }`}
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p
-                className={`text-xs font-semibold tracking-wide ${
-                  isNegativeAvailable ? 'text-rose-200' : 'text-emerald-200'
-                }`}
-              >
+              <p className="text-xs font-semibold tracking-wide text-slate-300">
                 Saldo Disponible
               </p>
-              <p className="mt-2 font-mono text-3xl font-extrabold tracking-tight text-white tabular-nums">
+              <p
+                className={`mt-2 font-mono text-3xl font-extrabold tracking-tight tabular-nums ${
+                  isNegativeAvailable ? 'text-rose-400' : 'text-[#34D399]'
+                }`}
+              >
                 {formatPEN(availableBalance)}
               </p>
             </div>
             <div
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${
                 isNegativeAvailable
-                  ? 'border-rose-400/35 bg-rose-500/20 text-rose-200'
-                  : 'border-emerald-400/35 bg-emerald-500/20 text-emerald-300'
+                  ? 'border-rose-400/40 bg-rose-500/20 text-rose-300'
+                  : 'border-[#34D399]/40 bg-[#10B981]/20 text-[#34D399]'
               }`}
               aria-hidden="true"
             >
@@ -150,22 +150,20 @@ export function KpiSummary({
             </div>
           </div>
 
-          <div
-            className={`mt-4 flex items-center justify-between gap-2 border-t pt-3 text-xs ${
-              isNegativeAvailable
-                ? 'border-rose-400/20 text-rose-100/85'
-                : 'border-emerald-400/20 text-emerald-100/85'
-            }`}
-          >
+          <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-700/80 pt-3 text-xs text-slate-300">
             <span>Ingresos menos pagado del mes</span>
-            <span className="font-mono font-semibold text-white tabular-nums">
+            <span
+              className={`font-mono font-semibold tabular-nums ${
+                isNegativeAvailable ? 'text-rose-400' : 'text-[#34D399]'
+              }`}
+            >
               {totalIncomes > 0 ? `${Math.max(0, 100 - paidPct).toFixed(0)}%` : '0%'}
             </span>
           </div>
         </article>
 
-        {/* 4. Deuda Pendiente Total — Borde superior Ámbar/Dorado + etiqueta de proyección */}
-        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-amber-500 bg-gradient-to-br from-white to-slate-50 p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+        {/* 4. Deuda Pendiente Total — Ámbar Intenso (#D97706) y alerta Carmesí (#E11D48) */}
+        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-[#D97706] bg-gradient-to-br from-white to-slate-50 p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-semibold tracking-wide text-slate-600">
@@ -176,7 +174,7 @@ export function KpiSummary({
               </p>
             </div>
             <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[#D97706]"
               aria-hidden="true"
             >
               <CalendarClock className="h-5 w-5" />
@@ -190,7 +188,7 @@ export function KpiSummary({
             <span
               className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap ${
                 isNegativeProjected
-                  ? 'bg-red-100 text-red-700'
+                  ? 'bg-rose-100 text-[#E11D48]'
                   : 'bg-emerald-100 text-emerald-800'
               }`}
             >
@@ -208,7 +206,7 @@ export function KpiSummary({
           </span>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tabular-nums">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm bg-[#059669]" aria-hidden="true" />
+              <span className="h-2 w-2 rounded-sm bg-[#2563EB]" aria-hidden="true" />
               Pagado {paidPct.toFixed(0)}%
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -216,7 +214,7 @@ export function KpiSummary({
               Por pagar {pendingPct.toFixed(0)}%
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm bg-slate-200" aria-hidden="true" />
+              <span className="h-2 w-2 rounded-sm bg-[#10B981]/40" aria-hidden="true" />
               Libre {freePct.toFixed(0)}%
             </span>
           </div>
@@ -227,7 +225,7 @@ export function KpiSummary({
           aria-label={`Pagado ${paidPct.toFixed(0)}%, Pendiente ${pendingPct.toFixed(0)}%, Libre ${freePct.toFixed(0)}%`}
         >
           <div
-            className="h-full bg-[#059669] transition-all duration-300"
+            className="h-full bg-[#2563EB] transition-all duration-300"
             style={{ width: `${paidPct}%` }}
           />
           <div
@@ -250,7 +248,7 @@ export function KpiSummary({
             <span />
           )}
           {isNegativeProjected && (
-            <p className="text-rose-700">
+            <p className="text-[#E11D48] font-medium">
               La deuda pendiente supera tu saldo disponible por{' '}
               <span className="font-mono font-semibold tabular-nums">
                 {formatPEN(Math.abs(projectedBalance))}

@@ -315,7 +315,7 @@ export function EntityCard({
                 editingCell?.id === inst.id && editingCell.field === 'date';
 
               const rowClass = isPaid
-                ? 'bg-emerald-50/90 hover:bg-emerald-100/70'
+                ? 'bg-blue-50/85 hover:bg-blue-100/70'
                 : isCanceledPrev
                   ? 'bg-slate-100/80 hover:bg-slate-200/60'
                   : 'hover:bg-slate-50';
@@ -352,7 +352,7 @@ export function EntityCard({
                         title="Haz clic para editar el monto"
                         className={`font-mono text-[13px] font-medium tabular-nums rounded px-1 py-0.5 transition-colors hover:bg-black/5 cursor-pointer ${
                           isPaid
-                            ? 'text-emerald-900'
+                            ? 'text-[#1E3A8A] font-semibold'
                             : isCanceledPrev
                               ? 'text-slate-500 line-through decoration-slate-400'
                               : 'text-slate-900'
@@ -395,7 +395,7 @@ export function EntityCard({
                           title="Haz clic para editar la fecha"
                           className={`font-mono text-xs tabular-nums rounded px-1 py-0.5 transition-colors hover:bg-black/5 cursor-pointer ${
                             isPaid
-                              ? 'text-emerald-800'
+                              ? 'text-[#2563EB]'
                               : isCanceledPrev
                                 ? 'text-slate-500 line-through decoration-slate-400'
                                 : 'text-slate-600'
@@ -409,7 +409,7 @@ export function EntityCard({
                           return (
                             <span
                               className={`px-1 text-[10px] font-semibold ${
-                                d < 0 ? 'text-rose-700' : 'text-amber-800'
+                                d < 0 ? 'text-[#E11D48]' : 'text-[#D97706]'
                               }`}
                             >
                               {formatRelativeDue(d)}
@@ -424,7 +424,7 @@ export function EntityCard({
                   <td
                     className={`py-2 px-2 text-center font-mono text-xs tabular-nums whitespace-nowrap ${
                       isPaid
-                        ? 'text-emerald-800 font-medium'
+                        ? 'text-[#2563EB] font-semibold'
                         : isCanceledPrev
                           ? 'text-slate-500 line-through decoration-slate-400'
                           : 'text-slate-600'

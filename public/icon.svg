@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="45%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <radialGradient id="topGlow" cx="25%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#emeraldGrad)" />
+  <rect width="512" height="512" rx="112" fill="url(#topGlow)" />
+  <rect x="14" y="14" width="484" height="484" rx="98" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="6" />
+  <g fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 96 V416" />
+    <path d="M322 178 C318 144 291 128 256 128 C212 128 184 152 184 188 C184 226 214 242 256 254 C300 266 330 284 330 324 C330 362 299 384 256 384 C213 384 184 366 178 334" />
+  </g>
+</svg>

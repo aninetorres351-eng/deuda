@@ -337,7 +337,7 @@ export function DashboardView({
                     </span>
                     <span
                       className={`text-xs font-semibold ${
-                        isOverdue ? 'text-rose-700' : 'text-amber-800'
+                        isOverdue ? 'text-[#E11D48]' : 'text-[#D97706]'
                       }`}
                     >
                       {formatRelativeDue(alert.daysUntil)}
@@ -493,7 +493,7 @@ export function DashboardView({
                 Cuotas del mes
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-0.5 w-3.5 bg-[#059669]" aria-hidden="true" />
+                <span className="h-0.5 w-3.5 bg-[#10B981]" aria-hidden="true" />
                 Saldo disponible
               </span>
             </div>
@@ -546,7 +546,7 @@ export function DashboardView({
                   {summary.availableBalance > 0 && (
                     <ReferenceLine
                       y={summary.availableBalance}
-                      stroke="#059669"
+                      stroke="#10B981"
                       strokeDasharray="6 4"
                       strokeWidth={2}
                       label={{
@@ -622,7 +622,7 @@ export function DashboardView({
                   <td className="py-3 px-3 text-right font-mono text-xs text-[#475569] tabular-nums whitespace-nowrap">
                     {formatPEN(row.canceledPrev)}
                   </td>
-                  <td className="py-3 px-3 text-right font-mono text-xs font-medium text-[#059669] tabular-nums whitespace-nowrap">
+                  <td className="py-3 px-3 text-right font-mono text-xs font-semibold text-[#2563EB] tabular-nums whitespace-nowrap">
                     {formatPEN(row.paidCurrent)}
                   </td>
                   <td className="py-3 px-3 text-right font-mono text-xs font-semibold text-[#D97706] tabular-nums whitespace-nowrap">
@@ -643,7 +643,7 @@ export function DashboardView({
                 <td className="py-3 px-3 text-right font-mono text-[#475569] tabular-nums">
                   {formatPEN(balanceTotals.canceledPrev)}
                 </td>
-                <td className="py-3 px-3 text-right font-mono text-[#059669] tabular-nums">
+                <td className="py-3 px-3 text-right font-mono text-[#2563EB] tabular-nums">
                   {formatPEN(balanceTotals.paidCurrent)}
                 </td>
                 <td className="py-3 px-3 text-right font-mono text-[#D97706] tabular-nums">

@@ -1,5 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Download, History, RotateCcw, Search, Upload } from 'lucide-react';
+import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
+import {
+  AlertCircle,
+  Download,
+  History,
+  Loader2,
+  RotateCcw,
+  Search,
+  Upload,
+} from 'lucide-react';
 import { AlertSettingsModal } from './components/AlertSettingsModal';
 import { ConfirmModal } from './components/ConfirmModal';
 import { DashboardView } from './components/DashboardView';
@@ -7,11 +16,16 @@ import { EntityCard } from './components/EntityCard';
 import { EntityModal } from './components/EntityModal';
 import { Header } from './components/Header';
 import { IncomeModal } from './components/IncomeModal';
+import { LoginScreen } from './components/LoginScreen';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { PersonalDebtSection } from './components/PersonalDebtSection';
+import { QuickRecordFab } from './components/QuickRecordFab';
+import { QuickRecordModal } from './components/QuickRecordModal';
 import { TabBar } from './components/TabBar';
 import { Toast, type ToastMessage } from './components/Toast';
 import { HISTORICAL_CUTOFF_DATE } from './data/seed';
 import { useFinanceStore } from './hooks/useFinanceStore';
+import { auth } from './lib/firebase';
 import type { ActiveTab, AlertSettings, EntityDebt, StatusFilter } from './types';
 import { collectUpcomingAlerts } from './utils/alerts';
 import { exportExecutiveExcelReport } from './utils/exportExcel';
@@ -23,9 +37,22 @@ const EMPTY_ALERT_SETTINGS: AlertSettings = {
 };
 
 export default function App() {
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+      setUser(nextUser);
+      setAuthReady(true);
+    });
+    return () => unsubscribe();
+  }, []);
+
   const {
     data,
     summary,
+    syncStatus,
+    syncError,
     addIncome,
     editIncome,
     deleteIncome,
@@ -44,7 +71,7 @@ export default function App() {
     updateAlertSettings,
     importBackup,
     resetToInitial,
-  } = useFinanceStore();
+  } = useFinanceStore(user?.uid ?? null);
 
   const [activeTab, setActiveTab] = useState<ActiveTab>({ type: 'dashboard' });
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
@@ -57,6 +84,7 @@ export default function App() {
   const [editingEntity, setEditingEntity] = useState<EntityDebt | null>(null);
 
   const [alertSettingsOpen, setAlertSettingsOpen] = useState(false);
+  const [quickRecordOpen, setQuickRecordOpen] = useState(false);
 
   const [pendingDeleteEntity, setPendingDeleteEntity] = useState<EntityDebt | null>(null);
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
@@ -272,16 +300,61 @@ export default function App() {
     </div>
   );
 
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+      setActiveTab({ type: 'dashboard' });
+    } catch {
+      showToast('error', 'No se pudo cerrar la sesión. Intenta nuevamente.');
+    }
+  };
+
+  if (!authReady) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#0F172A] text-white">
+        <Loader2 className="h-8 w-8 animate-spin text-[#34D399]" aria-hidden="true" />
+        <p className="mt-3 text-sm text-slate-300">Verificando sesión...</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <>
+        <LoginScreen />
+        <OfflineIndicator />
+      </>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#F1F5F9] text-[#0F172A] flex flex-col">
       <Header
+        user={{
+          displayName: user.displayName,
+          email: user.email,
+          photoURL: user.photoURL,
+        }}
         alertCount={upcomingAlerts.length}
         onOpenAddIncome={openAddIncome}
         onOpenAlertSettings={() => setAlertSettingsOpen(true)}
         onExportExcel={handleExportExcel}
+        onSignOut={() => {
+          void handleSignOut();
+        }}
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-7 lg:px-8 space-y-5">
+        {syncError && (
+          <div
+            role="alert"
+            className="flex items-start gap-2.5 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-900"
+          >
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E11D48]" aria-hidden="true" />
+            <span className="leading-relaxed">{syncError}</span>
+          </div>
+        )}
+
         {/* Top Utility Row */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -291,7 +364,13 @@ export default function App() {
             <p className="mt-0.5 text-xs text-[#475569]">
               Resumen ejecutivo en Soles peruanos (S/)
               <span className="mx-1.5" aria-hidden="true">·</span>
-              Guardado automático en este dispositivo
+              {syncStatus === 'saving'
+                ? 'Guardando en Cloud Firestore...'
+                : syncStatus === 'loading'
+                  ? 'Sincronizando con la nube...'
+                  : syncStatus === 'error'
+                    ? 'Guardado localmente (revisar reglas de Firestore)'
+                    : 'Sincronizado en tiempo real en Cloud Firestore'}
             </p>
           </div>
 
@@ -409,12 +488,14 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-5">
+      <footer className="border-t border-slate-200 bg-white pb-20 pt-5 sm:pb-5">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
           <span>Cuentas Claras — Control personal en Soles (S/)</span>
-          <span>Los datos se almacenan localmente en tu navegador</span>
+          <span>Sincronizado con Cloud Firestore ({user.email})</span>
         </div>
       </footer>
+
+      <QuickRecordFab onClick={() => setQuickRecordOpen(true)} />
 
       {/* Modals */}
       <IncomeModal
@@ -484,6 +565,25 @@ export default function App() {
         onCancel={() => setConfirmResetOpen(false)}
       />
 
+      <QuickRecordModal
+        isOpen={quickRecordOpen}
+        onClose={() => setQuickRecordOpen(false)}
+        onSaveIncome={(entry) => {
+          addIncome(entry);
+          showToast('success', 'Ingreso registrado y guardado correctamente.');
+        }}
+        onSaveExpense={(entry) => {
+          addPersonalDebt(entry);
+          showToast(
+            'success',
+            entry.status === 'paid'
+              ? 'Pago registrado y descontado del saldo disponible.'
+              : 'Gasto registrado como pendiente en Deuda Personal.'
+          );
+        }}
+      />
+
+      <OfflineIndicator />
       <Toast toast={toast} onDismiss={() => setToast(null)} />
     </div>
   );

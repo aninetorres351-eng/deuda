@@ -29,8 +29,8 @@ const STATUS_OPTIONS: {
     label: 'Pagado',
     hint: 'Descuenta del saldo actual',
     buttonClass:
-      'border-[#059669] bg-[#059669] text-white hover:bg-[#047857]',
-    dotClass: 'bg-[#059669]',
+      'border-[#2563EB] bg-[#2563EB] text-white hover:bg-[#1D4ED8]',
+    dotClass: 'bg-[#2563EB]',
   },
   {
     value: 'canceled_prev',
