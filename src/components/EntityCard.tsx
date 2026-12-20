@@ -158,7 +158,7 @@ export function EntityCard({
   };
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)]">
+    <article className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/85 backdrop-blur-sm shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)]">
       {/* Colored Entity Header */}
       <header className={`${preset.headerBg} border-b ${preset.border} px-5 py-4`}>
         <div className="flex items-start justify-between gap-3">

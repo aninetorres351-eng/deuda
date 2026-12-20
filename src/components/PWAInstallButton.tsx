@@ -16,7 +16,7 @@ export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) 
 
   const buttonClass =
     variant === 'login'
-      ? 'mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-950/50 px-4 py-2.5 text-xs font-semibold text-[#34D399] transition-colors hover:bg-emerald-900/60 cursor-pointer'
+      ? 'mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-950/40 px-4 py-2.5 text-xs font-semibold text-[#67E8F9] transition-colors hover:bg-cyan-900/50 cursor-pointer'
       : 'inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-950/70 px-2.5 py-2 text-xs font-medium text-[#34D399] transition-colors hover:bg-emerald-900/80 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 whitespace-nowrap shrink-0 cursor-pointer';
 
   if (isInstallable) {

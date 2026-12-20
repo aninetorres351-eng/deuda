@@ -115,7 +115,7 @@ export function PersonalDebtSection({
 
   return (
     <section id="personal" aria-labelledby="personal-debt-title" className="scroll-mt-20">
-      <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)]">
+      <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/85 backdrop-blur-sm shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)]">
         {/* Green Header */}
         <header className="flex flex-col gap-3 border-b border-[#A7F3C0] bg-[#DCFCE7] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>

@@ -268,7 +268,7 @@ export function DashboardView({
       {upcomingAlerts.length > 0 && (
         <section
           aria-labelledby="upcoming-alerts-title"
-          className="overflow-hidden rounded-xl border border-amber-300 bg-amber-50/80 shadow-[0_1px_3px_rgba(15,23,42,0.06)]"
+          className="overflow-hidden rounded-xl border border-amber-300 bg-amber-50/80 backdrop-blur-sm shadow-[0_1px_3px_rgba(15,23,42,0.06)]"
         >
           <div className="flex flex-col gap-2 border-b border-amber-200/80 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2.5 sm:items-center">
@@ -384,7 +384,7 @@ export function DashboardView({
       {/* Visual Charts Row */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-stretch">
         {/* Donut Chart: Pending Debt by Entity */}
-        <article className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-5">
+        <article className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white/85 backdrop-blur-sm p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-5">
           <div>
             <h2 className="font-display text-base font-bold text-slate-900">
               Deuda pendiente por entidad
@@ -477,7 +477,7 @@ export function DashboardView({
         </article>
 
         {/* Bar Chart: Projected Monthly Cash Flow vs Saldo Disponible */}
-        <article className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-7">
+        <article className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white/85 backdrop-blur-sm p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-7">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2 className="font-display text-base font-bold text-[#0F172A]">
@@ -573,7 +573,7 @@ export function DashboardView({
       </div>
 
       {/* Balance General Summary Table */}
-      <article className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)]">
+      <article className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white/85 backdrop-blur-sm shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)]">
         <div className="border-b border-[#E2E8F0] px-5 py-4">
           <h2 className="font-display text-base font-bold text-[#0F172A]">
             Balance General por Entidad

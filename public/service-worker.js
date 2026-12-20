@@ -1,5 +1,5 @@
-const CACHE_VERSION = 'cuentas-claras-v1';
-const RUNTIME_CACHE = 'cuentas-claras-runtime-v1';
+const CACHE_VERSION = 'cuentas-claras-v2';
+const RUNTIME_CACHE = 'cuentas-claras-runtime-v2';
 
 const PRECACHE_URLS = [
   '/',
@@ -10,6 +10,7 @@ const PRECACHE_URLS = [
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/pwa-maskable-512x512.png',
+  '/assets/aistudio/image_f89d94be_e8e4735f.jpg',
 ];
 
 const BYPASS_HOSTS = [

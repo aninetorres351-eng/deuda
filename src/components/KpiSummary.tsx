@@ -40,7 +40,7 @@ export function KpiSummary({
     <section aria-label="Resumen financiero" className="space-y-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 items-stretch">
         {/* 1. Total Ingresos — Verde Esmeralda Vibrante (#10B981) */}
-        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-[#10B981] bg-gradient-to-br from-white to-slate-50 p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-[#10B981] bg-gradient-to-br from-white/85 to-slate-50/85 backdrop-blur-sm p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-semibold tracking-wide text-slate-600">
@@ -74,7 +74,7 @@ export function KpiSummary({
         </article>
 
         {/* 2. Total Pagado (Mes Actual) — Azul Zafiro (#2563EB) */}
-        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-[#2563EB] bg-gradient-to-br from-white to-slate-50 p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-[#2563EB] bg-gradient-to-br from-white/85 to-slate-50/85 backdrop-blur-sm p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-semibold tracking-wide text-slate-600">
@@ -119,7 +119,7 @@ export function KpiSummary({
 
         {/* 3. Saldo Disponible — Negro Obsidiana (#0F172A) con cifras en Verde Neón suave (#34D399) */}
         <article
-          className={`flex flex-col justify-between rounded-xl border bg-[#0F172A] p-5 text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
+          className={`flex flex-col justify-between rounded-xl border bg-[#0F172A]/95 backdrop-blur-sm p-5 text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
             isNegativeAvailable
               ? 'border-[#E11D48]/60 shadow-rose-950/25'
               : 'border-[#34D399]/35 shadow-slate-950/30'
@@ -163,7 +163,7 @@ export function KpiSummary({
         </article>
 
         {/* 4. Deuda Pendiente Total — Ámbar Intenso (#D97706) y alerta Carmesí (#E11D48) */}
-        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-[#D97706] bg-gradient-to-br from-white to-slate-50 p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+        <article className="flex flex-col justify-between rounded-xl border border-slate-200/90 border-t-4 border-t-[#D97706] bg-gradient-to-br from-white/85 to-slate-50/85 backdrop-blur-sm p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-semibold tracking-wide text-slate-600">
@@ -199,7 +199,7 @@ export function KpiSummary({
       </div>
 
       {/* Slim real cash-flow allocation bar */}
-      <div className="rounded-xl border border-[#E2E8F0] bg-white px-5 py-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white/85 backdrop-blur-sm px-5 py-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-slate-600">
           <span className="font-semibold text-[#0F172A]">
             Distribución de tus ingresos actuales

@@ -5,13 +5,14 @@ import {
   Bell,
   Check,
   Copy,
-  DollarSign,
   FileSpreadsheet,
   Loader2,
   ShieldCheck,
 } from 'lucide-react';
 import { auth, googleProvider } from '../lib/firebase';
 import { PWAInstallButton } from './PWAInstallButton';
+
+const BADGE_SRC = '/assets/aistudio/image_f89d94be_e8e4735f.jpg';
 
 interface AuthErrorInfo {
   message: string;
@@ -72,25 +73,45 @@ export function LoginScreen() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0F172A] px-4 py-12 text-white">
-      {/* Subtle atmospheric executive glow */}
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#070B0E] via-[#0B1217] to-[#111C24] px-4 py-12 text-white">
+      {/* Atmospheric glow matching LMTV cyan & aqua-mint accents */}
       <div
-        className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-500/12 blur-[120px]"
+        className="pointer-events-none absolute -top-36 left-1/2 h-[440px] w-[760px] -translate-x-1/2 rounded-full bg-cyan-500/14 blur-[130px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-32 right-0 h-[360px] w-[520px] rounded-full bg-blue-600/15 blur-[110px]"
+        className="pointer-events-none absolute -bottom-32 right-0 h-[360px] w-[520px] rounded-full bg-teal-400/12 blur-[120px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-10 -left-24 h-[280px] w-[380px] rounded-full bg-slate-500/10 blur-[110px]"
         aria-hidden="true"
       />
 
-      <main className="relative z-10 w-full max-w-md rounded-2xl border border-slate-700/80 bg-slate-900/85 p-8 shadow-2xl shadow-black/40 backdrop-blur-md sm:p-10">
-        {/* Modern Dollar / Finance Emblem */}
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#34D399]/35 bg-gradient-to-br from-[#10B981] to-[#059669] text-[#0F172A] shadow-lg shadow-emerald-950/50">
-          <DollarSign className="h-9 w-9 stroke-[2.5]" aria-hidden="true" />
+      <main className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#0D1419]/90 p-8 shadow-2xl shadow-black/65 backdrop-blur-md sm:p-10">
+        {/* Metallic cyan top highlight bar */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#22D3EE] to-transparent opacity-80"
+          aria-hidden="true"
+        />
+
+        {/* LMTV Shield Badge — 140px hero centerpiece */}
+        <div className="mx-auto flex items-center justify-center">
+          <div className="relative">
+            <div
+              className="pointer-events-none absolute inset-2 rounded-[24%] bg-cyan-400/25 blur-xl"
+              aria-hidden="true"
+            />
+            <img
+              src={BADGE_SRC}
+              alt="Insignia LMTV — Cuentas Claras"
+              className="relative h-[140px] w-[140px] rounded-[24%] object-cover shadow-[0_14px_40px_-8px_rgba(34,211,238,0.45)] ring-1 ring-cyan-400/35"
+            />
+          </div>
         </div>
 
         <div className="mt-6 text-center">
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="font-display bg-gradient-to-r from-[#67E8F9] via-[#22D3EE] to-[#2DD4BF] bg-clip-text text-3xl font-extrabold tracking-tight text-transparent">
             Cuentas Claras
           </h1>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
@@ -99,40 +120,42 @@ export function LoginScreen() {
           </p>
         </div>
 
-        {/* Google Sign-In Button */}
+        {/* Google Sign-In Button in dominant cyan-to-aqua logo color */}
         <div className="mt-8">
           <button
             type="button"
             onClick={handleGoogleLogin}
             disabled={loading}
-            className="flex w-full items-center justify-center gap-3 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-[#0F172A] shadow-md transition-all duration-150 hover:bg-slate-100 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+            className="flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#06B6D4] via-[#22D3EE] to-[#2DD4BF] px-5 py-3.5 text-sm font-bold text-[#071015] shadow-[0_10px_28px_-8px_rgba(34,211,238,0.55)] transition-all duration-150 hover:from-[#22D3EE] hover:via-[#38E2F4] hover:to-[#5EEAD4] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#67E8F9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D1419]"
           >
-            {loading ? (
-              <Loader2 className="h-5 w-5 animate-spin text-[#0F172A]" aria-hidden="true" />
-            ) : (
-              <svg
-                className="h-5 w-5 shrink-0"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path
-                  fill="#4285F4"
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                />
-              </svg>
-            )}
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white shadow-xs">
+              {loading ? (
+                <Loader2 className="h-4 w-4 animate-spin text-[#071015]" aria-hidden="true" />
+              ) : (
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="#4285F4"
+                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                  />
+                </svg>
+              )}
+            </span>
             <span>{loading ? 'Conectando...' : 'Iniciar sesión con Google'}</span>
           </button>
 
@@ -186,18 +209,18 @@ export function LoginScreen() {
           )}
         </div>
 
-        {/* Quiet capability highlights */}
-        <ul className="mt-8 space-y-2.5 border-t border-slate-800 pt-6 text-xs text-slate-300">
+        {/* Quiet capability highlights styled in badge palette */}
+        <ul className="mt-8 space-y-2.5 border-t border-slate-700/70 pt-6 text-xs text-slate-300">
           <li className="flex items-center gap-2.5">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[#34D399]" aria-hidden="true" />
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#2DD4BF]" aria-hidden="true" />
             <span>Datos privados por usuario en Cloud Firestore</span>
           </li>
           <li className="flex items-center gap-2.5">
-            <Bell className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+            <Bell className="h-4 w-4 shrink-0 text-[#22D3EE]" aria-hidden="true" />
             <span>Alertas de vencimiento por WhatsApp, Calendar y correo</span>
           </li>
           <li className="flex items-center gap-2.5">
-            <FileSpreadsheet className="h-4 w-4 shrink-0 text-blue-400" aria-hidden="true" />
+            <FileSpreadsheet className="h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
             <span>Dashboard analítico e informes descargables en Excel</span>
           </li>
         </ul>

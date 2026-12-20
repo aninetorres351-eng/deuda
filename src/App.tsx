@@ -311,8 +311,8 @@ export default function App() {
 
   if (!authReady) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#0F172A] text-white">
-        <Loader2 className="h-8 w-8 animate-spin text-[#34D399]" aria-hidden="true" />
+      <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#070B0E] via-[#0B1217] to-[#111C24] text-white">
+        <Loader2 className="h-8 w-8 animate-spin text-[#22D3EE]" aria-hidden="true" />
         <p className="mt-3 text-sm text-slate-300">Verificando sesión...</p>
       </div>
     );
@@ -328,7 +328,19 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] text-[#0F172A] flex flex-col">
+    <div className="relative min-h-screen bg-[#F1F5F9] text-[#0F172A] flex flex-col">
+      {/* Fixed centered LMTV badge watermark floating subtly over dashboard */}
+      <div
+        className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center overflow-hidden"
+        aria-hidden="true"
+      >
+        <img
+          src="/assets/aistudio/image_f89d94be_e8e4735f.jpg"
+          alt=""
+          className="h-[480px] w-[480px] max-h-[88vw] max-w-[88vw] select-none rounded-[24%] object-cover opacity-[0.16] mix-blend-multiply"
+        />
+      </div>
+
       <Header
         user={{
           displayName: user.displayName,
@@ -344,7 +356,7 @@ export default function App() {
         }}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-7 lg:px-8 space-y-5">
+      <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-7 lg:px-8 space-y-5">
         {syncError && (
           <div
             role="alert"
@@ -488,7 +500,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white pb-20 pt-5 sm:pb-5">
+      <footer className="relative z-10 border-t border-slate-200 bg-white/85 backdrop-blur-sm pb-20 pt-5 sm:pb-5">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
           <span>Cuentas Claras — Control personal en Soles (S/)</span>
           <span>Sincronizado con Cloud Firestore ({user.email})</span>
