@@ -329,15 +329,15 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#F1F5F9] text-[#0F172A] flex flex-col">
-      {/* Fixed centered LMTV badge watermark floating subtly over dashboard */}
+      {/* Subtle fixed centered LMTV badge watermark behind dashboard */}
       <div
-        className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center overflow-hidden"
+        className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden"
         aria-hidden="true"
       >
         <img
           src="/assets/aistudio/image_f89d94be_e8e4735f.jpg"
           alt=""
-          className="h-[480px] w-[480px] max-h-[88vw] max-w-[88vw] select-none rounded-[24%] object-cover opacity-[0.16] mix-blend-multiply"
+          className="h-[480px] w-[480px] max-h-[88vw] max-w-[88vw] select-none rounded-[24%] object-cover opacity-[0.05] mix-blend-multiply"
         />
       </div>
 
@@ -356,7 +356,7 @@ export default function App() {
         }}
       />
 
-      <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-7 lg:px-8 space-y-5">
+      <main className="relative z-10 w-full max-w-full flex-1 px-4 py-6 sm:px-6 sm:py-7 space-y-5">
         {syncError && (
           <div
             role="alert"
@@ -501,7 +501,7 @@ export default function App() {
       </main>
 
       <footer className="relative z-10 border-t border-slate-200 bg-white/85 backdrop-blur-sm pb-20 pt-5 sm:pb-5">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+        <div className="flex w-full max-w-full flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
           <span>Cuentas Claras — Control personal en Soles (S/)</span>
           <span>Sincronizado con Cloud Firestore ({user.email})</span>
         </div>
